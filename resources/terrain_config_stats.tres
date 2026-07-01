@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="TerrainConfig" format=3 uid="uid://c0m24yudu1lcg"]
+
+[ext_resource type="Script" uid="uid://wkqxih4vn3eg" path="res://resources/terrain_config.gd" id="1_2g3t1"]
+
+[resource]
+script = ExtResource("1_2g3t1")
+metadata/_custom_type_script = "uid://wkqxih4vn3eg"
