@@ -1,0 +1,71 @@
+[gd_scene format=3 uid="uid://bqn7n52w7c8ip"]
+
+[ext_resource type="Script" uid="uid://cyh0d64pfygbl" path="res://addons/maaacks_game_template/base/nodes/utilities/pause_menu_controller.gd" id="1_0xrdx"]
+[ext_resource type="PackedScene" uid="uid://ch7wxnbttg3ik" path="res://addons/maaacks_game_template/examples/scenes/windows/pause_menu_layer.tscn" id="2_qcj8c"]
+[ext_resource type="PackedScene" uid="uid://bkcsjsk2ciff" path="res://addons/maaacks_game_template/base/nodes/music_players/background_music_player.tscn" id="3_mdmy0"]
+[ext_resource type="PackedScene" uid="uid://bnwchlry35cq5" path="res://scenes/player/player.tscn" id="5_x4qrm"]
+[ext_resource type="Script" uid="uid://bmlwpkrav3q56" path="res://addons/maaacks_game_template/extras/scripts/win_lose_manager.gd" id="7_bfwcg"]
+[ext_resource type="PackedScene" uid="uid://b523kfomsv6f1" path="res://scenes/game/lose_screen.tscn" id="8_cgsmm"]
+[ext_resource type="Script" uid="uid://ddwsqfytibua1" path="res://scripts/game/run_end_handler.gd" id="9_adq73"]
+[ext_resource type="Script" uid="uid://tooek7mdq54x" path="res://addons/maaacks_game_template/examples/scenes/game_scene/configurable_sub_viewport.gd" id="11_f7fq4"]
+[ext_resource type="Script" uid="uid://ca84daa8dggkl" path="res://addons/maaacks_game_template/examples/scenes/game_scene/game_timer.gd" id="12_gs646"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="13_hud01"]
+[ext_resource type="Script" uid="uid://bv8b2ykbpm8xu" path="res://scripts/terrain/terrain_generator.gd" id="14_tgen1"]
+[ext_resource type="PackedScene" path="res://scenes/terrain/terrain_chunk.tscn" id="15_tchk1"]
+[ext_resource type="Resource" uid="uid://c0m24yudu1lcg" path="res://resources/terrain_config_stats.tres" id="16_tcfg1"]
+
+[node name="GameUI" type="Control" unique_id=1609552811]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PauseMenuController" type="Node" parent="." unique_id=1685173287 node_paths=PackedStringArray("focused_viewport")]
+script = ExtResource("1_0xrdx")
+pause_menu_packed = ExtResource("2_qcj8c")
+focused_viewport = NodePath("../ViewportContainer/ConfigurableSubViewport")
+
+[node name="BackgroundMusicPlayer" parent="." unique_id=986713811 instance=ExtResource("3_mdmy0")]
+
+[node name="ViewportContainer" type="SubViewportContainer" parent="." unique_id=1831513653]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stretch = true
+
+[node name="ConfigurableSubViewport" type="SubViewport" parent="ViewportContainer" unique_id=204786699]
+handle_input_locally = false
+audio_listener_enable_2d = true
+audio_listener_enable_3d = true
+size = Vector2i(1280, 720)
+render_target_update_mode = 4
+script = ExtResource("11_f7fq4")
+
+[node name="Player" parent="ViewportContainer/ConfigurableSubViewport" unique_id=657478096 instance=ExtResource("5_x4qrm")]
+position = Vector2(286, 100)
+
+[node name="TerrainGenerator" type="Node2D" parent="ViewportContainer/ConfigurableSubViewport" unique_id=1774400221 node_paths=PackedStringArray("player")]
+position = Vector2(0, 484)
+script = ExtResource("14_tgen1")
+config = ExtResource("16_tcfg1")
+chunk_scene = ExtResource("15_tchk1")
+player = NodePath("../Player")
+
+[node name="GameTimer" type="Node" parent="." unique_id=116840261]
+script = ExtResource("12_gs646")
+
+[node name="WinLoseManager" type="Node" parent="." unique_id=1455011857]
+script = ExtResource("7_bfwcg")
+game_lost_scene = ExtResource("8_cgsmm")
+
+[node name="RunEndHandler" type="Node" parent="." unique_id=1701330431 node_paths=PackedStringArray("win_lose_manager")]
+script = ExtResource("9_adq73")
+win_lose_manager = NodePath("../WinLoseManager")
+
+[node name="HUD" parent="." unique_id=1988331447 node_paths=PackedStringArray("player") instance=ExtResource("13_hud01")]
+player = NodePath("../ViewportContainer/ConfigurableSubViewport/Player")

@@ -1,0 +1,92 @@
+[gd_scene format=3 uid="uid://b523kfomsv6f1"]
+
+[ext_resource type="Script" uid="uid://l5wtqkg2enp1" path="res://scripts/game/lose_screen.gd" id="1_3418g"]
+
+[node name="LoseScreen" type="CanvasLayer" unique_id=1671399443]
+script = ExtResource("1_3418g")
+
+[node name="Control" type="Control" parent="." unique_id=1284487928]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="DistanceLabel" type="Label" parent="Control" unique_id=633654137]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.4984375
+anchor_top = 0.33680555
+anchor_right = 0.51953125
+anchor_bottom = 0.33680555
+offset_left = -20.0
+offset_top = -19.5
+offset_right = 20.0
+offset_bottom = 3.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "Distance"
+metadata/_edit_use_anchors_ = true
+
+[node name="HighScoreLabel" type="Label" parent="Control" unique_id=1618322626]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.48984376
+anchor_top = 0.3951389
+anchor_right = 0.5234375
+anchor_bottom = 0.3951389
+offset_left = -20.0
+offset_top = -11.5
+offset_right = 20.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "High Score"
+metadata/_edit_use_anchors_ = true
+
+[node name="NewRecordLabel" type="Label" parent="Control" unique_id=1801100669]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -37.0
+offset_top = -44.0
+offset_right = 56.0
+offset_bottom = -21.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "New Record"
+
+[node name="RetryButton" type="Button" parent="Control" unique_id=850887089]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -25.0
+offset_top = -1.0
+offset_right = 25.0
+offset_bottom = 30.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Retry"
+
+[node name="MenuButton" type="Button" parent="Control" unique_id=1786491740]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -26.0
+offset_top = 47.0
+offset_right = 27.0
+offset_bottom = 78.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Menu"

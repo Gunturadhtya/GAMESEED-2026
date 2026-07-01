@@ -1,0 +1,115 @@
+[gd_scene format=3 uid="uid://bnwchlry35cq5"]
+
+[ext_resource type="Script" uid="uid://cgig0f3op4k1h" path="res://scripts/entities/player.gd" id="1_8afob"]
+[ext_resource type="Resource" uid="uid://41r2njalxsyu" path="res://resources/player_stats_default.tres" id="2_qek5x"]
+[ext_resource type="Script" uid="uid://h0xjch1147gc" path="res://scripts/components/fuel_component.gd" id="3_5gtgg"]
+[ext_resource type="Texture2D" uid="uid://ctfl5lq83mmic" path="res://icon.png" id="3_kvlxm"]
+[ext_resource type="Script" uid="uid://c3s4usawefw1d" path="res://scripts/components/thrust_component.gd" id="4_h17s1"]
+[ext_resource type="Script" uid="uid://cn6btny64i5h7" path="res://scripts/components/aim_component.gd" id="5_je7p5"]
+[ext_resource type="Script" uid="uid://bxp6v1m1bave8" path="res://scripts/systems/fuel_system.gd" id="6_fm80t"]
+[ext_resource type="Script" uid="uid://dndnwwp6wgfb0" path="res://scripts/components/grounded_component.gd" id="6_h17s1"]
+[ext_resource type="Script" uid="uid://bvups1v5ntsoc" path="res://scripts/systems/thrust_system.gd" id="7_gx1jg"]
+[ext_resource type="Script" uid="uid://pd254soun0m8" path="res://scripts/components/score_component.gd" id="7_je7p5"]
+[ext_resource type="Script" uid="uid://dhoxxcw33o2yx" path="res://scripts/systems/aim_system.gd" id="8_ugbui"]
+[ext_resource type="Script" uid="uid://bli47pmpyryff" path="res://scripts/systems/ground_detection_system.gd" id="10_je7p5"]
+[ext_resource type="Script" uid="uid://lc0p8jngt0px" path="res://scripts/systems/score_system.gd" id="12_myrg7"]
+[ext_resource type="Script" uid="uid://c5qhhf33caxeh" path="res://scripts/fsm/player/player_state_machine.gd" id="13_kvlxm"]
+[ext_resource type="Script" uid="uid://blpd8xa6lixkk" path="res://scripts/fsm/player/state_grounded.gd" id="14_uf5tr"]
+[ext_resource type="Script" uid="uid://dg7ryrmnmkopk" path="res://scripts/fsm/player/state_airborne.gd" id="15_lgqa7"]
+[ext_resource type="Script" uid="uid://dujow0dsgccnu" path="res://scripts/fsm/player/state_depleted.gd" id="16_8ydkj"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_x7p2l"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_myrg7"]
+
+[node name="Player" type="RigidBody2D" unique_id=657478096]
+collision_mask = 2
+script = ExtResource("1_8afob")
+stats = ExtResource("2_qek5x")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=88123401]
+zoom = Vector2(0.85, 0.85)
+position_smoothing_enabled = true
+
+[node name="GroundRay" type="RayCast2D" parent="." unique_id=20208363]
+position = Vector2(0, -38)
+collision_mask = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=595943916]
+position = Vector2(0, 1)
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("3_kvlxm")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1051953976]
+shape = SubResource("CircleShape2D_x7p2l")
+
+[node name="NozzleVisual" type="Node2D" parent="." unique_id=1550422714]
+
+[node name="Sprite2D" type="Sprite2D" parent="NozzleVisual" unique_id=646549630]
+position = Vector2(0, -18)
+scale = Vector2(2, 40)
+texture = SubResource("PlaceholderTexture2D_myrg7")
+
+[node name="Components" type="Node" parent="." unique_id=1562489908]
+
+[node name="FuelComponent" type="Node" parent="Components" unique_id=1592563889]
+script = ExtResource("3_5gtgg")
+
+[node name="ThrustComponent" type="Node" parent="Components" unique_id=1060484040]
+script = ExtResource("4_h17s1")
+
+[node name="AimComponent" type="Node" parent="Components" unique_id=216261330]
+script = ExtResource("5_je7p5")
+
+[node name="GroundedComponent" type="Node" parent="Components" unique_id=1804849795]
+script = ExtResource("6_h17s1")
+
+[node name="ScoreComponent" type="Node" parent="Components" unique_id=440015856]
+script = ExtResource("7_je7p5")
+
+[node name="Systems" type="Node" parent="." unique_id=4985201]
+
+[node name="FuelSystem" type="Node" parent="Systems" unique_id=251425729 node_paths=PackedStringArray("fuel")]
+script = ExtResource("6_fm80t")
+fuel = NodePath("../../Components/FuelComponent")
+stats = ExtResource("2_qek5x")
+
+[node name="ThrustSystem" type="Node" parent="Systems" unique_id=766442255 node_paths=PackedStringArray("thrust", "fuel_system", "fuel", "aim", "body")]
+script = ExtResource("7_gx1jg")
+thrust = NodePath("../../Components/ThrustComponent")
+fuel_system = NodePath("../FuelSystem")
+fuel = NodePath("../../Components/FuelComponent")
+aim = NodePath("../../Components/AimComponent")
+stats = ExtResource("2_qek5x")
+body = NodePath("../..")
+
+[node name="AimSystem" type="Node" parent="Systems" unique_id=723673218 node_paths=PackedStringArray("aim", "nozzle_visual")]
+script = ExtResource("8_ugbui")
+aim = NodePath("../../Components/AimComponent")
+stats = ExtResource("2_qek5x")
+nozzle_visual = NodePath("../../NozzleVisual")
+
+[node name="GroundDetectionSystem" type="Node" parent="Systems" unique_id=973242071 node_paths=PackedStringArray("grounded", "raycast")]
+script = ExtResource("10_je7p5")
+grounded = NodePath("../../Components/GroundedComponent")
+raycast = NodePath("../../GroundRay")
+
+[node name="ScoreSystem" type="Node" parent="Systems" unique_id=248026108 node_paths=PackedStringArray("score", "body")]
+script = ExtResource("12_myrg7")
+score = NodePath("../../Components/ScoreComponent")
+body = NodePath("../..")
+metadata/_custom_type_script = "uid://lc0p8jngt0px"
+
+[node name="PlayerStateMachine" type="Node" parent="." unique_id=324553601]
+script = ExtResource("13_kvlxm")
+initial_state = NodePath("Grounded")
+metadata/_custom_type_script = "uid://c5qhhf33caxeh"
+
+[node name="Grounded" type="Node" parent="PlayerStateMachine" unique_id=1601360072]
+script = ExtResource("14_uf5tr")
+
+[node name="Airborne" type="Node" parent="PlayerStateMachine" unique_id=1406583575]
+script = ExtResource("15_lgqa7")
+
+[node name="Depleted" type="Node" parent="PlayerStateMachine" unique_id=958203737]
+script = ExtResource("16_8ydkj")
